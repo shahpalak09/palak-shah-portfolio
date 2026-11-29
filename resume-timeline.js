@@ -60,8 +60,8 @@
         const to = Math.min(1, from + 0.15);
         const stem = item.querySelector('.journey-stem-line');
         const dot = item.querySelector('.journey-stem .journey-dot');
-        const name = new SplitText(item.querySelector('.journey-name'), { type: 'lines', mask: 'lines' });
-        const rest = new SplitText(item.querySelectorAll('.journey-date, .journey-category, .journey-desc'), { type: 'lines', mask: 'lines' });
+        const name = new SplitText(item.querySelector('.journey-name'), { type: 'lines', mask: 'lines', aria: 'none' });
+        const rest = new SplitText(item.querySelectorAll('.journey-date, .journey-category, .journey-desc'), { type: 'lines', mask: 'lines', aria: 'none' });
         splits.push(name, rest);
 
         gsap.set(stem, { scaleY: 0 });
