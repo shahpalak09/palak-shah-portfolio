@@ -1,0 +1,64 @@
+/* Horizontal scroll timeline on the Resume page (vanilla port of a GSAP pinned timeline). */
+.journey{position:relative;width:100%;height:200vw;color:inherit}
+.journey-sticky{position:sticky;top:0;height:100vh;width:100%;padding-top:10%;overflow:hidden;box-sizing:border-box}
+.journey-slider{display:flex;align-items:center;gap:5vw;height:30vw;width:240vw;padding:0 5vw;margin-right:2vw;box-sizing:border-box}
+.journey-image{flex:0 0 30vw;height:100%;overflow:hidden;border-radius:1vw;border:1px solid var(--line);background:#071a3d}
+.journey-image img{display:block;width:100%;height:100%;object-fit:cover}
+.journey-track{position:relative;flex:1 1 auto;height:100%}
+.journey-axis{position:absolute;left:0;top:49%;display:flex;align-items:center;width:100%}
+.journey-axis .journey-dot{flex:0 0 auto;width:.8vw;height:.8vw}
+.journey-line{height:1px;width:0;background:currentColor}
+.journey-dot{display:block;border-radius:50%;background:currentColor}
+.journey-half{display:flex;align-items:center;justify-content:flex-start;width:100%;height:50%}
+.journey-heading{flex:0 0 20%;height:100%;padding-top:2vw;box-sizing:border-box}
+.journey-heading .eyebrow{margin:0 0 1vw}
+.journey-title{width:65%;margin:0;font-family:var(--serif);font-weight:500;font-size:3vw;line-height:.95;letter-spacing:-.04em}
+.journey-period{flex:0 0 34%;height:100%;padding-top:2vw;box-sizing:border-box;margin:0;font-family:var(--mono);font-size:1.1vw;text-transform:uppercase;letter-spacing:.04em;color:var(--resume-secondary)}
+.journey-items{display:flex;width:100%;height:100%}
+.journey-items-top{gap:15vw}
+.journey-items-bottom{gap:20vw;margin-left:7vw}
+.journey-item{position:relative;flex:0 0 auto;height:100%;padding:0 3vw;box-sizing:border-box}
+.journey-items-top .journey-item{width:30vw}
+.journey-items-bottom .journey-item{width:25vw}
+.journey-stem{position:absolute;left:0;top:0;bottom:0;width:100%;height:100%}
+.journey-items-bottom .journey-stem{top:auto;bottom:-1%}
+.journey-stem .journey-dot{position:relative;width:1vw;height:1vw;transform:translateX(-50%)}
+.journey-stem-line{width:1px;height:94%;background:currentColor}
+.journey-items-top .journey-stem-line{transform-origin:bottom}
+.journey-items-bottom .journey-stem-line{transform-origin:top}
+.journey-copy{display:flex;flex-direction:column;gap:.7vw}
+.journey-items-top .journey-copy{margin-top:-1vw}
+.journey-items-bottom .journey-copy{height:100%;justify-content:flex-end}
+.journey-date,.journey-category{margin:0;font-family:var(--mono);font-size:.85vw;text-transform:uppercase;letter-spacing:.04em}
+.journey-category{color:var(--resume-secondary)}
+.journey-name{margin:0;font-family:var(--serif);font-weight:500;font-size:2.5vw;line-height:1;letter-spacing:-.03em}
+.journey-desc{width:90%;margin:0;font-size:1.15vw;line-height:1.3;color:var(--resume-secondary)}
+
+@media (max-width:600px){
+  .journey{height:400vh}
+  .journey-sticky{top:5%}
+  .journey-slider{height:80vh;width:800vw;padding:0 7vw}
+  .journey-image{flex-basis:85vw;height:65vw;border-radius:5vw}
+  .journey-axis .journey-dot{width:2vw;height:2vw}
+  .journey-heading{height:auto;padding-top:5vw}
+  .journey-heading .eyebrow{margin-bottom:3vw}
+  .journey-title{font-size:8.5vw}
+  .journey-period{flex-basis:30%;padding-top:5vw;font-size:3.4vw}
+  .journey-items-top,.journey-items-bottom{gap:40vw}
+  .journey-items-bottom{margin-left:7vw}
+  .journey-items-top .journey-item,.journey-items-bottom .journey-item{width:70vw;padding:0 7vw}
+  .journey-items-bottom .journey-stem-line{height:100%}
+  .journey-stem .journey-dot{width:2.5vw;height:2.5vw}
+  .journey-copy{gap:2vw}
+  .journey-items-top .journey-copy{margin-top:-2vw}
+  .journey-date,.journey-category{font-size:3vw}
+  .journey-name{font-size:6.4vw}
+  .journey-desc{font-size:4.2vw}
+}
+
+/* No JS / reduced motion: start everything drawn and visible. */
+.journey:not(.is-animated) .journey-line{width:var(--journey-line-end,98%)}
+.journey:not(.is-ready){height:auto}
+.journey:not(.is-ready) .journey-sticky{position:static;height:auto;overflow-x:auto;padding:80px 0}
+/* GSAP ScrollTrigger measures positions by jumping the scroll; CSS smooth scrolling breaks that. */
+html:has(.journey){scroll-behavior:auto}

@@ -140,6 +140,7 @@ body.light-mode[data-page="resume"]{
   --resume-button-text:#fff;
 }
 body[data-page="resume"] .resume-profile,
+body[data-page="resume"] .journey,
 body[data-page="resume"] .resume-body{
   background:var(--resume-surface);
   color:var(--resume-text);
