@@ -10,3 +10,13 @@ body.canvas-panning,body.canvas-panning *{cursor:grabbing!important;user-select:
 @media(prefers-reduced-motion:reduce){body[data-page="about"]{scroll-behavior:auto}}
 body.light-mode[data-page="about"],body:not(.light-mode)[data-page="about"]{background-image:linear-gradient(var(--canvas-line) 1px,transparent 1px),linear-gradient(90deg,var(--canvas-line) 1px,transparent 1px)!important;background-size:28px 28px!important;background-position:var(--canvas-x) var(--canvas-y)!important;background-attachment:fixed!important}
 body:not(.light-mode)[data-page="about"] .restored-about-intro{color:#fff!important}body:not(.light-mode)[data-page="about"] .restored-about-intro h1,body:not(.light-mode)[data-page="about"] .restored-about-intro p{color:#fff!important}body:not(.light-mode)[data-page="about"] .restored-about-facts>.about-content-link{color:#fff!important}
+
+/* Floating, draggable objects (about-objects.js). Float runs on the inner layer so dragging can move the outer one. */
+.about-object{cursor:grab;touch-action:none}
+.about-object.is-grabbing{cursor:grabbing;z-index:5}
+.about-object>div{animation:about-float 2s cubic-bezier(.44,0,.56,1) infinite alternate}
+.framer-1uhnyet-container.about-object>div{animation:about-float 1s linear infinite}
+.framer-zbiggz-container.about-object>div{animation-name:about-float-16}
+@keyframes about-float{from{transform:translateY(0)}to{transform:translateY(20px)}}
+@keyframes about-float-16{from{transform:translateY(0)}to{transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){.about-object>div{animation:none!important}}
