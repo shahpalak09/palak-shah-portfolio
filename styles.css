@@ -228,3 +228,15 @@ body.light-mode[data-page="content"] .page-hero .page-hero-copy{color:#334563;op
 
 .resume-download-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px}.resume-download-actions .text-link{color:inherit}
 h1.large-copy{font-weight:400}
+
+/* Home page "More about me" switch (about-switch.js). */
+.about-switch{display:inline-flex;align-items:center;gap:14px;margin-top:28px;color:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.about-switch-track{position:relative;flex:0 0 auto;width:58px;height:32px;border:1.5px solid currentColor;border-radius:32px;box-sizing:border-box;transition:background .3s ease}
+.about-switch-thumb{position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:currentColor;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.about-switch-label{padding-bottom:2px;border-bottom:1px solid transparent;transition:border-color .2s}
+.about-switch:hover .about-switch-thumb,.about-switch:focus-visible .about-switch-thumb{transform:translateX(5px)}
+.about-switch:hover .about-switch-label,.about-switch:focus-visible .about-switch-label{border-bottom-color:currentColor}
+.about-switch.is-on .about-switch-track{background:currentColor}
+.about-switch.is-on .about-switch-thumb{transform:translateX(26px);background:#071a3d}
+.about-switch:focus-visible{outline:3px solid #56b9ed;outline-offset:6px;border-radius:32px}
+@media(prefers-reduced-motion:reduce){.about-switch-track,.about-switch-thumb{transition:none}}
